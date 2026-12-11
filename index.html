@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Наше побачення</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+
+  <!-- Тихий трек: поклади файл track.mp3 поруч з index.html -->
+  <audio id="bgMusic" src="track.mp3" loop preload="auto"></audio>
+  <button id="musicBtn" class="music-btn" aria-label="Музика">♪</button>
+
+  <div class="progress hidden" id="progress">
+    <span class="dot active"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+  </div>
+
+  <main>
+    <!-- 0. Котик: натискання вмикає музику -->
+    <section class="screen active" id="screen-intro">
+      <p class="eyebrow">привіт ♡</p>
+      <h1>Натисни на мене</h1>
+      <button id="catBtn" class="cat-btn" type="button" aria-label="Натисни на котика">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <!-- хвіст -->
+          <path d="M150 150 Q190 140 182 100 Q178 82 165 90" fill="none" stroke="#f3c6cf" stroke-width="12" stroke-linecap="round"/>
+          <!-- тіло -->
+          <ellipse cx="100" cy="150" rx="55" ry="38" fill="#f6e9ec"/>
+          <!-- вушка -->
+          <path d="M48 70 L58 20 L88 52 Z" fill="#f6e9ec"/>
+          <path d="M152 70 L142 20 L112 52 Z" fill="#f6e9ec"/>
+          <path d="M57 60 L62 34 L78 52 Z" fill="#e7a3b2"/>
+          <path d="M143 60 L138 34 L122 52 Z" fill="#e7a3b2"/>
+          <!-- голова -->
+          <ellipse cx="100" cy="85" rx="58" ry="50" fill="#f6e9ec"/>
+          <!-- оченята -->
+          <path d="M70 84 Q78 76 86 84" fill="none" stroke="#3a0d18" stroke-width="5" stroke-linecap="round"/>
+          <path d="M114 84 Q122 76 130 84" fill="none" stroke="#3a0d18" stroke-width="5" stroke-linecap="round"/>
+          <!-- щічки -->
+          <ellipse cx="66" cy="100" rx="10" ry="6" fill="#e7a3b2" opacity="0.8"/>
+          <ellipse cx="134" cy="100" rx="10" ry="6" fill="#e7a3b2" opacity="0.8"/>
+          <!-- носик і ротик -->
+          <path d="M95 94 L105 94 L100 100 Z" fill="#c9506b"/>
+          <path d="M100 100 Q94 108 88 104 M100 100 Q106 108 112 104" fill="none" stroke="#3a0d18" stroke-width="3" stroke-linecap="round"/>
+          <!-- вуса -->
+          <path d="M44 92 L24 88 M44 100 L24 102 M156 92 L176 88 M156 100 L176 102" stroke="#b98a95" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- лапки з сердечком -->
+          <ellipse cx="80" cy="182" rx="14" ry="9" fill="#ffffff"/>
+          <ellipse cx="120" cy="182" rx="14" ry="9" fill="#ffffff"/>
+          <path d="M100 146 C92 136 80 144 100 160 C120 144 108 136 100 146 Z" fill="#c9506b"/>
+        </svg>
+      </button>
+      <p class="sub hint">тиць ♪</p>
+    </section>
+
+    <!-- 1. Питання -->
+    <section class="screen" id="screen-question">
+      <p class="eyebrow">перш ніж почнемо…</p>
+      <h1 id="questionText">Питання</h1>
+      <p class="sub">Відповідай правильно, і побачення відкриється ♡</p>
+      <form id="questionForm" class="card">
+        <input id="answerInput" type="text" placeholder="Твоя відповідь" autocomplete="off" required>
+        <button type="submit" class="btn">Перевірити</button>
+        <p id="questionMsg" class="msg"></p>
+      </form>
+    </section>
+
+    <!-- 2. Місце -->
+    <section class="screen" id="screen-place">
+      <p class="eyebrow">крок 1</p>
+      <h1>Куди підемо?</h1>
+      <p class="sub">Знайди місце на Google Картах, натисни «Поділитися», скопіюй посилання і встав сюди. Або просто напиши назву.</p>
+      <div class="card">
+        <div class="row">
+          <input id="placeInput" type="text" placeholder="Посилання з Google Карт або назва місця">
+          <button id="placeSearch" class="btn btn-ghost" type="button">Показати</button>
+        </div>
+        <a class="link" href="https://www.google.com/maps" target="_blank" rel="noopener">Відкрити Google Карти ↗</a>
+        <div class="map-wrap">
+          <iframe id="mapFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+        <p id="placeMsg" class="msg"></p>
+        <button id="placeNext" class="btn" type="button">Далі</button>
+      </div>
+    </section>
+
+    <!-- 3. Дата, час, побажання -->
+    <section class="screen" id="screen-details">
+      <p class="eyebrow">крок 2</p>
+      <h1>Коли і як?</h1>
+      <div class="card">
+        <div class="row two">
+          <label>Дата
+            <input id="dateInput" type="date">
+          </label>
+          <label>Час
+            <input id="timeInput" type="time" value="19:00">
+          </label>
+        </div>
+
+        <p class="label">Стиль одягу</p>
+        <div class="chips" id="styleChips">
+          <button type="button" class="chip">Елегантно</button>
+          <button type="button" class="chip">Повсякденно</button>
+          <button type="button" class="chip">Спортивно</button>
+          <button type="button" class="chip">Затишно й тепло</button>
+          <button type="button" class="chip">У тон бургунді</button>
+          <button type="button" class="chip">Сюрприз</button>
+        </div>
+
+        <label>Твої побажання
+          <textarea id="wishInput" rows="4" placeholder="Що хочеш: квіти, десерт, фільм після, без поспіху…"></textarea>
+        </label>
+        <p id="detailsMsg" class="msg"></p>
+        <div class="row">
+          <button id="detailsBack" class="btn btn-ghost" type="button">Назад</button>
+          <button id="detailsNext" class="btn" type="button">Готово</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Підсумок -->
+    <section class="screen" id="screen-final">
+      <p class="eyebrow">все заплановано</p>
+      <h1>Наше побачення ♡</h1>
+      <div class="card summary">
+        <div class="item"><span>Місце</span><strong id="sumPlace">—</strong></div>
+        <div class="item"><span>Дата</span><strong id="sumDate">—</strong></div>
+        <div class="item"><span>Час</span><strong id="sumTime">—</strong></div>
+        <div class="item"><span>Стиль</span><strong id="sumStyle">—</strong></div>
+        <div class="item"><span>Побажання</span><strong id="sumWish">—</strong></div>
+        <a id="sumMapLink" class="link" href="#" target="_blank" rel="noopener">Відкрити місце на карті ↗</a>
+        <button id="editBtn" class="btn btn-ghost" type="button">Змінити</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
